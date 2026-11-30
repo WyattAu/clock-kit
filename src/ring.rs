@@ -6,11 +6,12 @@
 //! a stack-resident copy (CAP × 8 B scratch; default 4096 → 32 KiB, chosen
 //! for ≥ 64 KiB stacks) and reports min/max/mean/p50/p99/p99.9.
 //!
-//! Percentiles use the **nearest-rank** algorithm, re-implemented lean
-//! from the percentile-kit pattern: percentile-kit is L2, and an L1 crate
-//! must not depend upward (estate layers.md rule 1) — so the algorithm is
-//! copied, not linked. No recursion anywhere (guaranteed for constrained
-//! stacks): the sort is an iterative heapsort.
+//! Percentiles use the **nearest-rank** algorithm via the estate
+//! canonical leaf (algo-stream, L0): the layering rule that once forced
+//! a copy (percentile-kit is L2, an L1 crate must not depend upward) is
+//! satisfied by depending downward instead. No recursion anywhere
+//! (guaranteed for constrained stacks): the sort is an iterative
+//! heapsort.
 //!
 //! [`record`]: LatencyRing::record
 //! [`stats`]: LatencyRing::stats
@@ -129,9 +130,9 @@ impl<const CAP: usize> LatencyRing<CAP> {
             // Integer floor mean; sum of ≤ CAP u64s cannot exceed u128.
             #[allow(clippy::cast_possible_truncation)] // mean < 2^64
             mean: (sum / n as u128) as u64,
-            p50: nearest_rank(live, n, 50, 100),
-            p99: nearest_rank(live, n, 99, 100),
-            p999: nearest_rank(live, n, 999, 1_000),
+            p50: nearest_rank(live, 50, 100),
+            p99: nearest_rank(live, 99, 100),
+            p999: nearest_rank(live, 999, 1_000),
         }
     }
 
@@ -161,17 +162,16 @@ impl<const CAP: usize> Default for LatencyRing<CAP> {
 }
 
 /// Nearest-rank percentile: rank `ceil(num/den · n)`, 1-based, on a
-/// sorted window. Percentile-kit's algorithm, re-implemented lean —
-/// percentile-kit is L2 and cannot be a dependency of this L1 crate
-/// (estate layers.md rule 1). REQ-CLK-006.
-fn nearest_rank(sorted: &[u64], n: usize, num: usize, den: usize) -> u64 {
-    // rank = ceil(n·num/den); n·num overflows usize only far past any
-    // legal CAP — saturating regardless.
-    let rank = (n.saturating_mul(num).saturating_add(den - 1)) / den;
-    let idx = rank.saturating_sub(1).min(n - 1);
-    // Invariant: 1 ≤ rank ≤ n, so idx < n == sorted.len().
-    #[allow(clippy::indexing_slicing)]
-    sorted[idx]
+/// sorted window. Delegates to the estate canonical leaf (algo-stream,
+/// L0 — the layering rule that forced the old re-implementation is
+/// satisfied downward now). REQ-CLK-006. The integer-exact form returns
+/// identical ranks at every scale this crate can produce.
+fn nearest_rank(sorted: &[u64], num: usize, den: usize) -> u64 {
+    // `stats()` refuses the empty ring above, so the index is always
+    // Some; the unwrap_or arm is the no-panic posture's unreachable back.
+    algo_stream::nearest_rank(sorted, num, den)
+        .copied()
+        .unwrap_or(0)
 }
 
 /// Iterative in-place heapsort (no recursion — the risk register requires

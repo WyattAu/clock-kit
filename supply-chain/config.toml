@@ -32,6 +32,10 @@ audit-as-crates-io = false
 version = "1.1.5"
 criteria = "safe-to-run"
 
+[[exemptions.algo-stream]]
+version = "0.2.1"
+criteria = "safe-to-deploy"
+
 [[exemptions.alloca]]
 version = "0.4.0"
 criteria = "safe-to-run"
@@ -183,6 +187,10 @@ criteria = "safe-to-run"
 [[exemptions.js-sys]]
 version = "0.3.106"
 criteria = "safe-to-run"
+
+[[exemptions.libm]]
+version = "0.2.16"
+criteria = "safe-to-deploy"
 
 [[exemptions.linux-raw-sys]]
 version = "0.12.1"

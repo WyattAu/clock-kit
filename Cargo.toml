@@ -28,6 +28,9 @@ ptp = ["dep:libc", "std"]
 chronoshift = ["dep:chronoshift"]
 
 [dependencies]
+# Estate canonical rank math (L0 leaf): the layering rule that once forced
+# a copy of percentile-kit's algorithm is satisfied downward (A2 absorb).
+algo-stream = "=0.2.1"
 libc = { version = "0.2", default-features = false, optional = true }
 chronoshift = { version = "1.0", default-features = false, optional = true }
 
