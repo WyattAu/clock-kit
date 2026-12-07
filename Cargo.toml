@@ -1,6 +1,6 @@
 [package]
 name = "clock-kit"
-version = "0.1.1"
+version = "0.1.2"
 edition = "2021"
 rust-version = "1.85"
 description = "Time-source abstraction for Rust: monotonic/wall separation, TSC calibration, PTP quality detection, deterministic test clock"
