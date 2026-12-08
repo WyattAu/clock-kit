@@ -4,7 +4,7 @@
 
 ## Crates
 
-- [clock-kit](https://docs.rs/clock-kit): v0.1.1, Time-source abstraction for Rust: monotonic/wall separation, TSC calibration, PTP quality detection, deterministic test clock
+- [clock-kit](https://docs.rs/clock-kit): v0.1.2, Time-source abstraction for Rust: monotonic/wall separation, TSC calibration, PTP quality detection, deterministic test clock
 
 ## Docs
 
