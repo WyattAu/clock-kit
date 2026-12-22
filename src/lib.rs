@@ -48,6 +48,7 @@
 //! | `tsc` | no | Hardware-counter reads behind calibration (`x86_64/aarch64`) |
 //! | `ptp` | no | Sync-quality detection (`/sys/class/ptp` + `CLOCK_TAI`); implies `std` |
 //! | `chronoshift` | no | Blanket `Clock` impl for every `chronoshift::Clock` |
+//! | `jiff` | no | `WallTime` <-> `jiff::Timestamp` interop (TT2 pilot); implies `std` |
 //!
 //! # `no_std` posture
 //!

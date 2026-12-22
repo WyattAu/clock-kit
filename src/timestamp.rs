@@ -61,6 +61,30 @@ impl WallTime {
     }
 }
 
+/// jiff interop (TT2 pilot, `jiff` feature): the same wall instant expressed
+/// in the estate's chrono successor candidate.
+#[cfg(feature = "jiff")]
+impl WallTime {
+    /// Convert to a [`jiff::Timestamp`].
+    ///
+    /// Exact for every `WallTime`: `u64` nanos top out in year 2554, well
+    /// inside jiff's range (year 9999). The fallback is unreachable and
+    /// exists only to keep the conversion panic-free.
+    #[must_use]
+    pub fn to_jiff(self) -> jiff::Timestamp {
+        jiff::Timestamp::from_nanosecond(i128::from(self.0)).unwrap_or(jiff::Timestamp::UNIX_EPOCH)
+    }
+
+    /// Convert from a [`jiff::Timestamp`], clamping like the rest of the wall
+    /// surface: pre-epoch to `0` (a clock library must not panic, and
+    /// `WallTime` is unsigned), beyond-`u64` to `u64::MAX`.
+    #[must_use]
+    pub fn from_jiff(ts: jiff::Timestamp) -> Self {
+        let ns = ts.as_nanosecond();
+        Self(u64::try_from(ns).unwrap_or(if ns < 0 { 0 } else { u64::MAX }))
+    }
+}
+
 /// A paired wall+monotonic reading.
 ///
 /// - `wall`: see [`WallTime`] — may step, comparable across machines.

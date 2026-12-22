@@ -26,6 +26,9 @@ ptp = ["dep:libc", "std"]
 # chronoshift — bridge to the estate's L0 time trait: every
 # chronoshift::Clock is automatically a clock-kit Clock (spec §Cross-references).
 chronoshift = ["dep:chronoshift"]
+# jiff: TT2 pilot, WallTime <-> jiff::Timestamp interop. Additive; the crate
+# itself stays chrono-free (no chrono in the dependency graph).
+jiff = ["dep:jiff", "jiff/std", "std"]
 
 [dependencies]
 # Estate canonical rank math (L0 leaf): the layering rule that once forced
@@ -33,6 +36,10 @@ chronoshift = ["dep:chronoshift"]
 algo-stream = "=0.2.1"
 libc = { version = "0.2", default-features = false, optional = true }
 chronoshift = { version = "1.0", default-features = false, optional = true }
+# jiff is the estate's chrono successor candidate (CHRONO-INVENTORY, TT2).
+# default-features = false: the `jiff` feature opts into `jiff/std` only;
+# no tz database is pulled in (clock-kit has no timezone-aware types).
+jiff = { version = "1", default-features = false, optional = true }
 
 # Critical-section fallback for targets without 64-bit atomics — the
 # chronoshift MockClock pattern (spec §Risk register). Only present in the
@@ -47,6 +54,9 @@ loom = "0.7"
 [dev-dependencies]
 criterion = "0.8"
 proptest = "1"
+# Reference implementation for the TT2 dual-run differential tests
+# (tests/chrono_jiff_differential.rs). Test-only: never in the public graph.
+chrono = "0.4"
 
 [[bench]]
 name = "clock_bench"

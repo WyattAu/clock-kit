@@ -103,6 +103,7 @@ The blanket points one way; clock-kit's own clocks are not
 | `tsc` | no | Hardware counters (x86_64 `rdtsc`, aarch64 `cntvct_el0`) behind calibration; per-arch `cfg(target_arch)` inside one feature |
 | `ptp` | no | Sync-quality detection (`/sys/class/ptp` + `CLOCK_TAI`); implies `std` |
 | `chronoshift` | no | Blanket `Clock` impl for every `chronoshift::Clock` |
+| `jiff` | no | `WallTime` <-> `jiff::Timestamp` interop (TT2 pilot); implies `std` |
 
 ## no_std posture
 
