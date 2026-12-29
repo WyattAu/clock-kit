@@ -11,6 +11,26 @@ criteria = "safe-to-deploy"
 version = "0.1.0"
 notes = "WyattAu first-party crate; reviewed as the original in-tree implementation."
 
+[[audits.serde]]
+who = "WyattAu <wyatt_au@protonmail.com>"
+criteria = "safe-to-run"
+version = "1.0.230"
+
+[[audits.serde_core]]
+who = "WyattAu <wyatt_au@protonmail.com>"
+criteria = "safe-to-deploy"
+version = "1.0.230"
+
+[[audits.serde_derive]]
+who = "WyattAu <wyatt_au@protonmail.com>"
+criteria = "safe-to-deploy"
+version = "1.0.230"
+
+[[audits.serde_json]]
+who = "WyattAu <wyatt_au@protonmail.com>"
+criteria = "safe-to-run"
+version = "1.0.157"
+
 [[trusted.cc]]
 criteria = "safe-to-deploy"
 user-id = 55123 # rust-lang-owner
