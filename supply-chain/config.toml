@@ -36,6 +36,10 @@ criteria = "safe-to-run"
 version = "0.2.1"
 criteria = "safe-to-deploy"
 
+[[exemptions.android_system_properties]]
+version = "0.1.7"
+criteria = "safe-to-run"
+
 [[exemptions.anstyle]]
 version = "1.0.14"
 criteria = "safe-to-run"
@@ -62,6 +66,10 @@ criteria = "safe-to-run"
 
 [[exemptions.cc]]
 version = "1.6.0"
+criteria = "safe-to-run"
+
+[[exemptions.chrono]]
+version = "0.4.46"
 criteria = "safe-to-run"
 
 [[exemptions.clap]]
@@ -120,6 +128,10 @@ criteria = "safe-to-run"
 version = "0.17.1"
 criteria = "safe-to-run"
 
+[[exemptions.iana-time-zone]]
+version = "0.1.65"
+criteria = "safe-to-run"
+
 [[exemptions.indexmap]]
 version = "2.14.2"
 criteria = "safe-to-run"
@@ -127,6 +139,18 @@ criteria = "safe-to-run"
 [[exemptions.itoa]]
 version = "1.0.18"
 criteria = "safe-to-run"
+
+[[exemptions.jiff]]
+version = "1.1.1"
+criteria = "safe-to-deploy"
+
+[[exemptions.jiff-core]]
+version = "1.1.1"
+criteria = "safe-to-deploy"
+
+[[exemptions.jiff-static]]
+version = "1.1.1"
+criteria = "safe-to-deploy"
 
 [[exemptions.js-sys]]
 version = "0.3.106"
@@ -139,6 +163,10 @@ criteria = "safe-to-deploy"
 [[exemptions.linux-raw-sys]]
 version = "0.12.1"
 criteria = "safe-to-run"
+
+[[exemptions.log]]
+version = "0.4.34"
+criteria = "safe-to-deploy"
 
 [[exemptions.log]]
 version = "0.4.34"
@@ -165,9 +193,17 @@ criteria = "safe-to-run"
 version = "0.3.7"
 criteria = "safe-to-run"
 
+[[exemptions.portable-atomic]]
+version = "1.15.0"
+criteria = "safe-to-deploy"
+
 [[exemptions.proc-macro-crate]]
 version = "3.5.0"
 criteria = "safe-to-run"
+
+[[exemptions.proc-macro2]]
+version = "1.0.107"
+criteria = "safe-to-deploy"
 
 [[exemptions.proc-macro2]]
 version = "1.0.107"
@@ -213,6 +249,10 @@ criteria = "safe-to-run"
 version = "1.16.2"
 criteria = "safe-to-run"
 
+[[exemptions.syn]]
+version = "3.0.6"
+criteria = "safe-to-deploy"
+
 [[exemptions.toml_datetime]]
 version = "1.1.2+spec-1.1.0"
 criteria = "safe-to-run"
@@ -229,6 +269,10 @@ criteria = "safe-to-run"
 version = "0.1.44"
 criteria = "safe-to-run"
 notes = "Runtime dep; no certification for 0.1.44 yet."
+
+[[exemptions.unicode-ident]]
+version = "1.0.26"
+criteria = "safe-to-deploy"
 
 [[exemptions.walkdir]]
 version = "2.5.0"
@@ -252,6 +296,22 @@ criteria = "safe-to-run"
 
 [[exemptions.winapi-x86_64-pc-windows-gnu]]
 version = "0.4.0"
+criteria = "safe-to-run"
+
+[[exemptions.windows-core]]
+version = "0.62.2"
+criteria = "safe-to-run"
+
+[[exemptions.windows-implement]]
+version = "0.60.2"
+criteria = "safe-to-run"
+
+[[exemptions.windows-interface]]
+version = "0.59.3"
+criteria = "safe-to-run"
+
+[[exemptions.windows-strings]]
+version = "0.5.1"
 criteria = "safe-to-run"
 
 [[exemptions.windows-sys]]
